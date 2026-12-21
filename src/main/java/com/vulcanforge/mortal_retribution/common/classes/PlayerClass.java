@@ -1,7 +1,6 @@
 package com.vulcanforge.mortal_retribution.common.classes;
 
 import com.vulcanforge.mortal_retribution.MortalRetribution;
-import com.vulcanforge.mortal_retribution.common.entities.MobStatData;
 import com.vulcanforge.mortal_retribution.common.registration.AttachmentRegistration;
 import com.vulcanforge.mortal_retribution.common.registration.ClassRegistration;
 import net.minecraft.core.Holder;
@@ -12,7 +11,6 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.player.Player;
 import net.puffish.skillsmod.api.SkillsAPI;
-import net.puffish.skillsmod.commands.SkillsCommand;
 
 import java.util.ArrayList;
 
@@ -21,10 +19,10 @@ import static com.vulcanforge.mortal_retribution.common.utilities.StringKeys.BAS
 public abstract class PlayerClass {
 
 
-    public  Resource resource;
+    public CastResource castResource;
 
-    public PlayerClass(Resource resourcein) {
-        this.resource=resourcein;
+    public PlayerClass(CastResource resourcein) {
+        this.castResource =resourcein;
     }
 
 

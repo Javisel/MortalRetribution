@@ -11,8 +11,7 @@ public class PlayerClassLoader {
     public static void addPlayerClass(ServerPlayer player, String id) {
 
         Identifier iden = Identifier.parse(id);
-        MortalRetribution.LOGGER.debug("{}  Identifier", iden.toString());
-        PlayerClass playerClass = ClassRegistration.CLASS_REGISTRY.getValue(iden);
+         PlayerClass playerClass = ClassRegistration.CLASS_REGISTRY.getValue(iden);
 
 
         if (playerClass != null) {
