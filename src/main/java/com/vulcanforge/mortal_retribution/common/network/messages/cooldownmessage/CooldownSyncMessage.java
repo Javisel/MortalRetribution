@@ -7,7 +7,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 
-public record CooldownSyncMessage(int slot, float amount, float maxAmount) implements CustomPacketPayload {
+public record CooldownSyncMessage(int slot, int charges, float cooldown, float chargetime) implements CustomPacketPayload {
 
 
 
@@ -21,10 +21,13 @@ public record CooldownSyncMessage(int slot, float amount, float maxAmount) imple
             ByteBufCodecs.VAR_INT,
 
             CooldownSyncMessage::slot,
+            ByteBufCodecs.VAR_INT,
+
+            CooldownSyncMessage::charges,
             ByteBufCodecs.FLOAT,
-            CooldownSyncMessage::amount,
+            CooldownSyncMessage::cooldown,
             ByteBufCodecs.FLOAT,
-            CooldownSyncMessage::maxAmount,
+            CooldownSyncMessage::chargetime,
 
             CooldownSyncMessage::new
 

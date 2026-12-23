@@ -1,0 +1,26 @@
+{
+	"normal": {
+		"unidirectional": [
+			[
+				"warrior_root",
+				"unlock_thrust"
+			],
+			[
+				"unlock_thrust",
+				"crit_chance"
+			],
+			[
+				"unlock_thrust",
+				"status_chance"
+			]
+		]
+	},
+	"exclusive": {
+		"bidirectional": [
+			[
+				"status_chance",
+				"crit_chance"
+			]
+		]
+	}
+}

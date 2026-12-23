@@ -1,10 +1,1 @@
-{
-
-  "message_id": "mortal_retribution.slashing",
-
-  "scaling": "when_caused_by_living_non_player",
-
-  "exhaustion": 0.1,
-    "effects": "hurt",
-    "death_message_type": "default"
-}
+{  "message_id": "mortal_retribution.slashing",  "scaling": "never",  "exhaustion": 0.0,    "effects": "hurt",    "death_message_type": "default"}

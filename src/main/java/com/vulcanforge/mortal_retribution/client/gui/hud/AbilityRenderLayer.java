@@ -1,11 +1,10 @@
 package com.vulcanforge.mortal_retribution.client.gui.hud;
 
-import com.cyberday1.neoorigins.api.NeoOriginsAPI;
 import com.cyberday1.neoorigins.client.ClientOriginState;
 import com.vulcanforge.mortal_retribution.MortalRetribution;
 import com.vulcanforge.mortal_retribution.client.gui.SpellRenderer;
 import com.vulcanforge.mortal_retribution.common.classes.PlayerClass;
-import com.vulcanforge.mortal_retribution.common.classes.Resource;
+import com.vulcanforge.mortal_retribution.common.classes.CastResource;
 import com.vulcanforge.mortal_retribution.common.entities.player.PlayerData;
 import com.vulcanforge.mortal_retribution.common.registration.AttachmentRegistration;
 import com.vulcanforge.mortal_retribution.common.registration.AttributeRegistration;
@@ -47,7 +46,7 @@ public class AbilityRenderLayer implements GuiLayer {
 
         int y = guiGraphics.guiHeight() - 22;
 
-        if (c!= null && c.resource == Resource.MANA) {
+        if (c!= null && c.castResource == CastResource.MANA) {
 
             y=y-10;
             renderManaBar(guiGraphics, deltaTracker, 0, guiGraphics.guiHeight()-10);
@@ -89,11 +88,11 @@ public class AbilityRenderLayer implements GuiLayer {
 
             if (id != null) {
                 Spell spell = SpellRegistration.SPELL_REGISTRY.get(id).get().value();
-                if (spell != null) {
-                    SpellRenderer.render(spell, guiGraphics, x + 4, y + 3, deltaTracker);
-                    SpellRenderer.renderCooldownOverlay(spell, guiGraphics, x + 2, y + 2, deltaTracker);
-
-                }
+                SpellRenderer.render(spell, guiGraphics, x + 4, y + 3, deltaTracker);
+                SpellRenderer.renderCooldownOverlay(spell, guiGraphics, x + 4, y + 3, deltaTracker);
+                SpellRenderer.renderCooldownText(spell,guiGraphics,x+12,y+8);
+                SpellRenderer.renderCostText(spell,guiGraphics,x+19,y+3);
+                SpellRenderer.renderChargeText(spell,guiGraphics,x+5,y+16);
             }
         }
 

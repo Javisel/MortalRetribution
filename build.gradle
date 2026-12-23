@@ -79,6 +79,8 @@ repositories {
             filter { includeGroupAndSubgroups('com.geckolib') }
         }
     }
+    maven{url = "https://maven.txni.dev/"}
+    maven{url ="https://maven.su5ed.dev/releases"}
 }
 
 base {
@@ -179,7 +181,7 @@ dependencies {
     implementation "maven.modrinth:neo-origins:v2.2.44+26.1"
     // Example mod dependency using a file as dependency
     // implementation files("libs/coolmod-${mc_version}-${coolmod_version}.jar")
-    implementation "curse.maven:puffish-skills-835091:9101394"
+    implementation "maven.modrinth:hqQqvaa4:Jf88wm2X"
 
     // Example project dependency using a sister or child project:
     // implementation project(":myproject")
@@ -205,6 +207,9 @@ dependencies {
     interfaceInjectionData("dev.latvian.mods:kubejs-neoforge:26.1.2-8.0.9")
     implementation "curse.maven:pufferfishskillsjs-1569679:9453855"
     implementation "com.geckolib:geckolib-neoforge-${minecraft_version}:${geckolibVersion}"
+
+    implementation "maven.modrinth:6xvrmbjn:73ZZt86U"
+    implementation "maven.modrinth:vBbPDuOs:LrLIPg8D"
 
 
 }

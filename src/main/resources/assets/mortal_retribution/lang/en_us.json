@@ -1,30 +1,1 @@
-{
-  "itemGroup.mortal_retribution": "Aeon's Past Tab",
-  "block.mortal_retribution.example_block": "Example Block",
-  "item.mortal_retribution.example_item": "Example Item",
-
-  "mortal_retribution.configuration.title": "Aeon's Past Configs",
-  "mortal_retribution.configuration.section.mortal_retribution.common.toml": "Aeon's Past Configs",
-  "mortal_retribution.configuration.section.mortal_retribution.common.toml.title": "Aeon's Past Configs",
-  "mortal_retribution.configuration.items": "Item List",
-  "mortal_retribution.configuration.logDirtBlock": "Log Dirt Block",
-  "mortal_retribution.configuration.magicNumberIntroduction": "Magic Number Text",
-  "mortal_retribution.configuration.magicNumber": "Magic Number",
-  "generic.critical_damage": "Critical Damage",
-  "generic.critical_chance": "Critical Chance",
-  "generic.status_chance": "Status Chance",
-  "generic.melee_power": "Melee Power",
-  "generic.ranged_power": "Ranged Power",
-  "generic.weapon_power": "Weapon Power",
-  "tooltip.sleepingitem.desc": "You need a closer look...",
-  "mortal_retribution:trash": "Trash",
-  "mortal_retribution:poor": "Poor",
-  "mortal_retribution:common": "Common",
-  "mortal_retribution:rare": "Rare",
-  "mortal_retribution:fabled": "Fabled",
-  "mortal_retribution:legendary": "Legendary",
-  "mortal_retribution:mythic": "Mythic",
-  "light": "Light",
-  "medium": "Medium",
-  "heavy": "Heavy"
-}
+{  "itemGroup.mortal_retribution": "Aeon's Past Tab",  "block.mortal_retribution.example_block": "Example Block",  "item.mortal_retribution.example_item": "Example Item",  "mortal_retribution.configuration.title": "Aeon's Past Configs",  "mortal_retribution.configuration.section.mortal_retribution.common.toml": "Aeon's Past Configs",  "mortal_retribution.configuration.section.mortal_retribution.common.toml.title": "Aeon's Past Configs",  "mortal_retribution.configuration.items": "Item List",  "mortal_retribution.configuration.logDirtBlock": "Log Dirt Block",  "mortal_retribution.configuration.magicNumberIntroduction": "Magic Number Text",  "mortal_retribution.configuration.magicNumber": "Magic Number",  "generic.critical_damage": "Critical Strike Damage",  "generic.critical_strike_chance": "Critical Strike Chance",  "generic.status_chance": "Status Chance",  "generic.melee_power": "Melee Power",  "generic.ranged_power": "Ranged Power",  "generic.weapon_power": "Weapon Power",  "tooltip.sleepingitem.desc": "You need a closer look...",  "mortal_retribution:trash": "Trash",  "mortal_retribution:poor": "Poor",  "mortal_retribution:common": "Common",  "mortal_retribution:rare": "Rare",  "mortal_retribution:fabled": "Fabled",  "mortal_retribution:legendary": "Legendary",  "mortal_retribution:mythic": "Mythic",  "light": "Light",  "medium": "Medium",  "heavy": "Heavy"}

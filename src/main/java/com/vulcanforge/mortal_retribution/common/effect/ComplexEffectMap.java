@@ -54,7 +54,7 @@ public class ComplexEffectMap implements ValueIOSerializable {
 
             List<ComplexEffectInstance> instances = new ArrayList<>();
             for (ValueInput instInput : child.childrenListOrEmpty("instances")) {
-                ComplexEffectInstance instance = new ComplexEffectInstance(null, 0);
+                ComplexEffectInstance instance = new ComplexEffectInstance(null,null, 0);
                 instance.deserialize(instInput);
                 instances.add(instance);
             }

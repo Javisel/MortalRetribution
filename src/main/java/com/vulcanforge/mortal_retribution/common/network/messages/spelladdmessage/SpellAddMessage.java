@@ -12,7 +12,7 @@ public record SpellAddMessage(int slot, SpellStack stack) implements CustomPacke
 
 
 
-    public static final Type<SpellAddMessage> TYPE = new Type<>(Identifier.fromNamespaceAndPath(MortalRetribution.MODID, "spell_add_message"));
+    public static final Type<SpellAddMessage> TYPE = new Type<>(Identifier.fromNamespaceAndPath(MortalRetribution.MODID, "play_animation_message"));
 
 
 

@@ -1,0 +1,11 @@
+{
+	"title": "Warrior",
+	"unlocked_by_default": false,
+	"icon": {
+		"type": "item",
+		"data": {
+			"item": "iron_spear"
+		}
+	},
+	"background": "textures/gui/advancements/backgrounds/stone.png"
+}

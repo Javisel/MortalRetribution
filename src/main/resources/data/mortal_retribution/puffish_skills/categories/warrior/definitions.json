@@ -1,0 +1,74 @@
+{
+	"crit_chance": {
+		"title": "+10% Total Critical Strike Chance",
+		"icon": {
+			"type": "effect",
+			"data": {
+				"effect": "strength"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "mortal_retribution:critical_strike_chance",
+					"value": 0.10,
+					"operation": "multiply_total"
+				}
+			}
+		]
+	},
+	"status_chance": {
+		"title": "+10% Total Status Chance",
+		"icon": {
+			"type": "effect",
+			"data": {
+				"effect": "haste"
+			}
+		},
+		"rewards": [
+			{
+				"type": "puffish_skills:attribute",
+				"data": {
+					"attribute": "mortal_retribution:status_chance",
+					"value": 0.10,
+					"operation": "multiply_total"
+				}
+			}
+		]
+	},
+	"unlock_thrust": {
+		"description":"mortal_retribution:unlock_thrust.desc",
+		"icon": {
+			"type": "texture",
+			"data": {
+				"texture": "mortal_retribution:textures/spell/thrust.png"
+			}
+		},
+		"rewards": [
+			{
+				"type": "mortal_retribution:spell_unlock",
+				"data": {
+					"containers": [
+						{
+							"spell_ids": [
+								"mortal_retribution:thrust"
+							]
+						}
+					]
+				}
+			}
+		],
+		"title": {
+			"translate": "skill.mortal_retribution.unlock_thrust.title"
+		}
+	},
+	"warrior_root": {
+		"title": "Warrior",
+		"icon": {
+			"type": "item",
+			"data": { "item": "minecraft:iron_spear" }
+		},
+		"rewards": []
+	}
+}

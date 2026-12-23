@@ -25,7 +25,7 @@ public class SpellEngine {
 
 
 
-                    return getOrCreateStack(player,getSpellFromIdentifier(playerData.loadedSpells().get(slot)));
+                    return getOrCreateStack(player,getSpellFromIdentifier(playerData.loadedSpells().get(SpellSlot.BY_ID.apply(slot))));
 
     }
 
@@ -265,21 +265,13 @@ public static int getSlotFromSpell(ServerPlayer player, Identifier spell) {
         PlayerData playerdata = player.getData(PLAYER_DATA);
 
 
-        for (int i = 0; i < playerdata.loadedSpells().values().size(); i++) {
-
-
-            if (playerdata.loadedSpells().values().stream().toList().get(i).toString().equalsIgnoreCase(spell.toString())) {
-
-                return i;
-            }
-
-
+    for (Map.Entry<SpellSlot, Identifier> entry : playerdata.loadedSpells().entrySet()) {
+        Identifier value = entry.getValue();
+        if (value != null && value.toString().equalsIgnoreCase(spell.toString())) {
+            return entry.getKey().ordinal();
         }
-
-
-
-
-return -1;
+    }
+    return -1;
 }
 
 
