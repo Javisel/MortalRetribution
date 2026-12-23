@@ -1,0 +1,28 @@
+{
+
+
+
+
+
+  "message_id": "mortal_retribution.spear_thrust",
+
+
+
+
+
+  "scaling": "never",
+
+
+
+
+
+  "exhaustion": 0,
+
+
+    "effects": "hurt",
+
+
+    "death_message_type": "default"
+
+
+}

@@ -12,10 +12,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import javax.swing.text.Utilities;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 public class ComplexEffect extends MobEffect {
     public ComplexEffect(MobEffectCategory effectCate, int effectColour) {
@@ -38,12 +35,20 @@ public class ComplexEffect extends MobEffect {
             return false;
         }
 
+        System.out.println("EFFECT TICK!");
+        List<ComplexEffectInstance> instances = getAllInstancesOnEntity(mob);
 
-        for (ComplexEffectInstance instance : getAllInstancesOnEntity(mob)) {
+        for (ComplexEffectInstance instance : instances) {
+            System.out.println("INSTANCE FOUND!");
+            if (instance.getDuration() % instance.getTickRate() == 0) {
 
+                System.out.println("APPLY IT!");
+                applyTickableEffect(instance, mob);
+            }
 
             instance.setDuration(instance.getDuration() - 1);
 
+            recalculateInstances(mob, instances);
 
             if (instance.getDuration() == 0) {
 
@@ -51,10 +56,7 @@ public class ComplexEffect extends MobEffect {
                 removeComplexInstance(instance.getSourceUUID(), mob);
             }
 
-            if (instance.getDuration() % instance.getTickRate() == 0) {
 
-                applyTickableEffect(instance, mob);
-            }
 
 
         }
@@ -73,22 +75,12 @@ public class ComplexEffect extends MobEffect {
     public void addnewComplexInstance(ComplexEffectInstance instance, LivingEntity user) {
 
 
-        ComplexEffectMap map = user.getData(AttachmentRegistration.COMPLEX_EFFECTS);
-        List<ComplexEffectInstance> instances;
+        List<ComplexEffectInstance> instances = getAllInstancesOnEntity(user);
 
-        if (map.effects.containsKey(this)) {
-
-
-            instances = map.effects.get(this);
-
-
-        } else {
-            instances = new ArrayList<>();
-        }
 
         instances.add(instance);
 
-        map.effects.put(this, instances);
+
 
         Identifier key = BuiltInRegistries.MOB_EFFECT.getKey(this);
         Holder<MobEffect> holder = BuiltInRegistries.MOB_EFFECT.get(key).orElse(null);
@@ -106,7 +98,7 @@ public class ComplexEffect extends MobEffect {
             user.forceAddEffect(new MobEffectInstance(holder, (int) instance.getDuration(), 0, false, this instanceof MobEffect, this instanceof MobEffect), null);
 
         }
-        recalculateInstances(user);
+        recalculateInstances(user, instances);
 
 
     }
@@ -130,7 +122,7 @@ public class ComplexEffect extends MobEffect {
 
                 instances.remove(comp);
 
-                recalculateInstances(user);
+                recalculateInstances(user, instances);
 
             }
 
@@ -146,7 +138,7 @@ public class ComplexEffect extends MobEffect {
         }
 
 
-        recalculateInstances(user);
+        recalculateInstances(user, instances);
 
 
     }
@@ -157,14 +149,14 @@ public class ComplexEffect extends MobEffect {
         List<ComplexEffectInstance> effectInstances = new ArrayList<>();
 
 
-        ComplexEffectMap map  = entity.getData(AttachmentRegistration.COMPLEX_EFFECTS);
+        Map<MobEffect, List<ComplexEffectInstance>> map  = new HashMap<>( entity.getData(AttachmentRegistration.COMPLEX_EFFECTS).effects);
 
 
 
 
-        if (map.effects.containsKey(this)) {
+        if (map.containsKey(this)) {
 
-            effectInstances =  map.effects.get(this);
+            effectInstances =  map.get(this);
 
         }
 
@@ -175,7 +167,28 @@ public class ComplexEffect extends MobEffect {
     }
 
 
-    public void recalculateInstances(LivingEntity user) {
+    public void recalculateInstances(LivingEntity entity,List<ComplexEffectInstance>  instances) {
+
+
+        Map<MobEffect, List<ComplexEffectInstance>> map  = new HashMap<>( entity.getData(AttachmentRegistration.COMPLEX_EFFECTS).effects);
+
+
+        map.put(this,instances);
+
+
+        ComplexEffectMap complexEffectMap = new ComplexEffectMap();
+
+        complexEffectMap.effects.putAll(map);
+
+
+        entity.setData(AttachmentRegistration.COMPLEX_EFFECTS,complexEffectMap);
+
+
+
+
+
+
+
 
 
     }
@@ -183,7 +196,7 @@ public class ComplexEffect extends MobEffect {
 
     public void consumeEffect(LivingEntity holder) {
 
-        holder.getData(AttachmentRegistration.COMPLEX_EFFECTS).effects.remove(this);
+
 
 
     }
@@ -194,5 +207,8 @@ public class ComplexEffect extends MobEffect {
         return null;
     }
 
-
+    @Override
+    public boolean shouldApplyEffectTickThisTick(int tickCount, int amplification) {
+        return  true;
+    }
 }

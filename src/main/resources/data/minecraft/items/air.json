@@ -1,0 +1,50 @@
+{
+
+
+  "item_type": "mortal_retribution:misc",
+  "damage_modifiers": [
+
+    {
+      "type": "mortal_retribution:impact",
+      "operation": "scale",
+      "value": 1.0
+
+
+    }
+
+
+  ],
+
+
+  "attribute_modifiers":
+
+
+  [
+
+
+
+  ]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}

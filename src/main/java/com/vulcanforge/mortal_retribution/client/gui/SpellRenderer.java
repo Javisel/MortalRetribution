@@ -167,7 +167,7 @@ public class SpellRenderer {
 
             String cd = c < 1 ?  String.format("%.1f",c) : String.format("%d",(int)c);
 
-            guiGraphicsExtractor.centeredText(minecraft.font, cd, x, y, Color.BLACK.getRGB());
+            guiGraphicsExtractor.centeredText(minecraft.font, cd, x, y, Color.WHITE.getRGB());
 
         }
 

@@ -12,57 +12,48 @@ import java.util.ArrayList;
 public class ComplexDamageSource extends DamageSource {
 
 
-    private ArrayList<DamageFlags> flags;
-    DamageTypes type;
 
+     public DamageInstance instance;
 
-    public ComplexDamageSource(DamageTypes type, Holder<DamageType> vanillaType, @Nullable Entity directEntity, @Nullable Entity causingEntity, @Nullable Vec3 damageSourcePosition) {
+    public ComplexDamageSource( DamageInstance instancein, Holder<DamageType> vanillaType, @Nullable Entity directEntity, @Nullable Entity causingEntity, @Nullable Vec3 damageSourcePosition) {
         super(vanillaType, directEntity, causingEntity, damageSourcePosition);
 
-        this.type=type;
+        this.instance=instancein;
+
 
 
 
     }
 
-    public ComplexDamageSource(DamageTypes type, Holder<DamageType> vanillaType, @Nullable Entity directEntity, @Nullable Entity causingEntity) {
+    public ComplexDamageSource(DamageInstance instancein, Holder<DamageType> vanillaType, @Nullable Entity directEntity, @Nullable Entity causingEntity) {
         super(vanillaType, directEntity, causingEntity);
-
-        this.type=type;
+        this.instance=instancein;
+     ;
     }
 
-    public ComplexDamageSource(DamageTypes type, Holder<DamageType> vanillaType, Vec3 damageSourcePosition) {
+    public ComplexDamageSource( DamageInstance instancein, Holder<DamageType> vanillaType, Vec3 damageSourcePosition) {
         super(vanillaType, damageSourcePosition);
+        this.instance=instancein;
 
-        this.type=type;
     }
 
-    public ComplexDamageSource(DamageTypes type, Holder<DamageType> vanillaType, @Nullable Entity causingEntity) {
+    public ComplexDamageSource( DamageInstance instancein, Holder<DamageType> vanillaType, @Nullable Entity causingEntity) {
         super(vanillaType, causingEntity);
+        this.instance=instancein;
 
-        this.type=type;
+
     }
 
-    public ComplexDamageSource(DamageTypes type, Holder<DamageType> vanillaType) {
+    public ComplexDamageSource( DamageInstance instancein, Holder<DamageType> vanillaType) {
         super(vanillaType);
+        this.instance=instancein;
 
-        this.type=type;
+
     }
 
 
-    public boolean isCritical() {
 
 
-
-        return flags.contains(DamageFlags.CRITICAL_STRIKE);
-    }
-
-    public boolean isRanged() {
-
-
-        return !flags.contains(DamageFlags.IS_AREA) && !flags.contains(DamageFlags.IS_MELEE);
-
-    }
 
 
 

@@ -8,6 +8,7 @@ import com.vulcanforge.mortal_retribution.common.spells.SpellSlot;
 import com.vulcanforge.mortal_retribution.common.spells.SpellStack;
 import com.zigythebird.playeranim.animation.PlayerAnimationController;
 import com.zigythebird.playeranim.api.PlayerAnimationAccess;
+import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonMode;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -34,7 +35,14 @@ public class PlayAnimationHandler {
             var layer = PlayerAnimationAccess.getPlayerAnimationLayer(
                     target, MortalRetributionClient.ANIMATION_LAYER_ID);
             if (layer instanceof PlayerAnimationController controller) {
-                controller.triggerAnimation(Identifier.parse(data.animationid()));
+                if (target == mc.player) {
+                    controller.setFirstPersonMode(FirstPersonMode.THIRD_PERSON_MODEL);
+
+                    controller.triggerAnimation(Identifier.parse(data.animationid()));
+
+                } else {
+                    controller.triggerAnimation(Identifier.parse(data.animationid()));
+                }
             }
         }).exceptionally(e -> {
             context.disconnect(Component.literal("Failed to play animation: " + e.getMessage()));

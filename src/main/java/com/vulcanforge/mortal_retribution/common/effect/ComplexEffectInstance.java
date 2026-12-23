@@ -9,17 +9,17 @@ import net.neoforged.neoforge.common.util.ValueIOSerializable;
 
 import java.util.UUID;
 
-import static com.vulcanforge.mortal_retribution.common.utilities.StringKeys.DURATION;
-import static com.vulcanforge.mortal_retribution.common.utilities.StringKeys.TICK_RATE;
+import static com.vulcanforge.mortal_retribution.common.utilities.StringKeys.*;
 
 public class ComplexEffectInstance implements ValueIOSerializable {
 
-    private CompoundTag data;
+    private CompoundTag data = new CompoundTag();
     private UUID sourceUUID;
+    private UUID instanceID;
 
-    public ComplexEffectInstance (LivingEntity applier, int durationIn) {
+    public ComplexEffectInstance (UUID instanceID,LivingEntity applier, int durationIn) {
 
-
+        this.instanceID=instanceID;
         sourceUUID=applier.getUUID();
         data.putInt(DURATION,durationIn);
 
@@ -28,9 +28,9 @@ public class ComplexEffectInstance implements ValueIOSerializable {
 
     }
 
-    public ComplexEffectInstance (LivingEntity applier, int durationIn, int tickrate) {
+    public ComplexEffectInstance (UUID instanceID,LivingEntity applier, int durationIn, int tickrate) {
 
-
+        this.instanceID=instanceID;
         sourceUUID=applier.getUUID();
         data.putInt(DURATION,durationIn);
         data.putInt(TICK_RATE,tickrate);
@@ -38,7 +38,16 @@ public class ComplexEffectInstance implements ValueIOSerializable {
 
 
     }
+    public ComplexEffectInstance (UUID instanceID,LivingEntity applier, int durationIn, int tickrate, double power) {
 
+        this.instanceID=instanceID;
+        sourceUUID=applier.getUUID();
+        data.putInt(DURATION,durationIn);
+        data.putInt(TICK_RATE,tickrate);
+        data.putDouble(POWER,power);
+
+
+    }
 
 
 
@@ -51,6 +60,7 @@ public class ComplexEffectInstance implements ValueIOSerializable {
         output.store("data", CompoundTag.CODEC, data);
         if (sourceUUID != null) {
             output.putString(StringKeys.SOURCE_UUID, sourceUUID.toString());
+            output.putString(StringKeys.INSTANCE_ID,instanceID.toString());
         }
     }
 
@@ -60,6 +70,11 @@ public class ComplexEffectInstance implements ValueIOSerializable {
         this.sourceUUID = input.getString(StringKeys.SOURCE_UUID)
                 .map(UUID::fromString)
                 .orElse(null);
+        this.instanceID = input.getString(StringKeys.INSTANCE_ID)
+                .map(UUID::fromString)
+                .orElse(null);
+
+
     }
 
     public int getDuration() {
@@ -94,8 +109,26 @@ public class ComplexEffectInstance implements ValueIOSerializable {
 
 
 
-        return data.getInt("tick_rate").get();
+        return data.getIntOr("tick_rate",20);
     }
+
+    public double getPower(){
+
+
+        return data.getDoubleOr(StringKeys.POWER,0);
+    }
+
+    public void setPower(double power) {
+
+        data.putDouble(StringKeys.POWER,power);
+    }
+
+    public UUID getInstanceID() {
+
+
+        return instanceID;
+    }
+
 
 
 

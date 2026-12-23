@@ -1,6 +1,7 @@
 package com.vulcanforge.mortal_retribution.common.combatengine.damage;
 
 import com.vulcanforge.mortal_retribution.MortalRetribution;
+import com.vulcanforge.mortal_retribution.common.registration.EffectRegistration;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -16,7 +17,7 @@ public enum DamageTypes {
     ARCANE("mortal_retribution:arcane", 2, null, 0x4169e1),
     IMPACT("mortal_retribution:impact", 3, null, 0xFFA500),
     PUNCTURE("mortal_retribution:puncture", 4,null, 0xFFA500),
-    SLASH("mortal_retribution:slash", 5,null, 0x0FFA500),
+    SLASH("mortal_retribution:slash", 5, EffectRegistration.BLEED, 0x0FFA500),
     HEAT("mortal_retribution:heat", 6,null , 0xF73718),
     BURN("mortal_retribution:burn", 6, null, 0xF73718),
     COLD("mortal_retribution:cold", 7, null, 0xd6ecef),

@@ -1,56 +1,37 @@
 {
-	"health+2": {
-		"title": "+1 Heart",
+	"crit_chance": {
+		"title": "+10% Total Critical Strike Chance",
 		"icon": {
 			"type": "effect",
 			"data": {
-				"effect": "health_boost"
+				"effect": "strength"
 			}
 		},
 		"rewards": [
 			{
 				"type": "puffish_skills:attribute",
 				"data": {
-					"attribute": "max_health",
-					"value": 2,
-					"operation": "addition"
-				}
-			}
-		]
-	},
-	"attack_speed+5%": {
-		"title": "+5% Attack Speed",
-		"icon": {
-			"type": "item",
-			"data": {
-				"item": "golden_sword"
-			}
-		},
-		"rewards": [
-			{
-				"type": "puffish_skills:attribute",
-				"data": {
-					"attribute": "attack_speed",
-					"value": 0.05,
+					"attribute": "mortal_retribution:critical_strike_chance",
+					"value": 0.10,
 					"operation": "multiply_total"
 				}
 			}
 		]
 	},
-	"movement_speed+5%": {
-		"title": "+5% Movement Speed",
+	"status_chance": {
+		"title": "+10% Total Status Chance",
 		"icon": {
 			"type": "effect",
 			"data": {
-				"effect": "speed"
+				"effect": "haste"
 			}
 		},
 		"rewards": [
 			{
 				"type": "puffish_skills:attribute",
 				"data": {
-					"attribute": "movement_speed",
-					"value": 0.05,
+					"attribute": "mortal_retribution:status_chance",
+					"value": 0.10,
 					"operation": "multiply_total"
 				}
 			}
@@ -81,5 +62,13 @@
 		"title": {
 			"translate": "skill.mortal_retribution.unlock_thrust.title"
 		}
+	},
+	"warrior_root": {
+		"title": "Warrior",
+		"icon": {
+			"type": "item",
+			"data": { "item": "minecraft:iron_spear" }
+		},
+		"rewards": []
 	}
 }

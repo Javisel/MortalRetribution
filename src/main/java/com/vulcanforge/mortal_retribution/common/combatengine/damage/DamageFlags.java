@@ -12,6 +12,7 @@ public enum DamageFlags {
     IS_MELEE,
     CRITICAL_STRIKE,
     IS_OVER_TIME,
+    CAN_CRITICAL,
     CAN_STATUS,
     IS_STATUS,
     IS_MITIGATED,
