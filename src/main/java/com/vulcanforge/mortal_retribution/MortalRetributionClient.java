@@ -21,6 +21,9 @@ import org.jetbrains.annotations.Nullable;
 public class MortalRetributionClient {
     public static final   Identifier ANIMATION_LAYER_ID = Identifier.parse(MortalRetribution.MODID);
 
+    public static final Identifier DAMAGE_ICON_ATLAS_PNG = MortalRetribution.id("textures/atlas/damage_icons.png");
+    public static final Identifier DAMAGE_ICON_ATLAS = MortalRetribution.id("damage_icons");
+
     public MortalRetributionClient(ModContainer container) {
         // Allows NeoForge to create a config screen for this mod's configs.
         // The config screen is accessed by going to the Mods screen > clicking on your mod > clicking on config.
